@@ -7,7 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o E-Football-Ligi*.zip -d proje
+      - name: En yeni zip'i ac
+        run: |
+          zip=$(for z in *.zip; do v=$(unzip -p "$z" app/build.gradle | grep -oP 'versionCode \K\d+' || true); echo "${v:-0} $z"; done | sort -n | tail -1 | cut -d' ' -f2-)
+          echo "Secilen: $zip"
+          unzip -o "$zip" -d proje
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
